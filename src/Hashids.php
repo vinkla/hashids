@@ -303,6 +303,6 @@ class Hashids implements HashidsInterface
      */
     protected function multiByteSplit(string $string): array
     {
-        return preg_split('/(?!^)(?=.)/u', $string) ?: [];
+        return preg_split('/(?!^)(?=.)/su', $string) ?: [];
     }
 }

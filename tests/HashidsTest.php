@@ -87,6 +87,7 @@ class HashidsTest extends TestCase
             ['abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890`~!@#$%^&*()-_=+\\|\'";:/?.>,<{[}]'],
             ['`~!@#$%^&*()-_=+\\|\'";:/?.>,<{[}]'],
             ['!áàãăâ eéèê iíìĩ oóòõôơ uúùũư yýỳ đ'],
+            ["a\nb"],
         ];
     }
 
@@ -308,6 +309,12 @@ class HashidsTest extends TestCase
             ['世界', 0, 'áàãăâeéèêiíìĩoóòõôơuúùũưyýỳđ', [9007199254740991], 'óôòúỳưúoỳééưýy'],
             ['', 0, 'cCsSfFhHuUiItT01', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], '10h10i00s100t010u110C000F1000H0110I1010'],
             ['', 9, '零0一1二2三3四4五5六6七7七8八9九', [4231], '5三77九58三九'],
+            // salts with a line feed: every character of the salt is used
+            ["a\n", 0, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890', [1, 2, 3], 'gKHKuE'],
+            ["a\nb", 0, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890', [1, 2, 3], 'x7C4tl'],
+            ["a\r\nb", 0, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890', [1, 2, 3], 'vNU7FM'],
+            ["\n", 0, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890', [1, 2, 3], '6rsJSW'],
+            ["\na", 0, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890', [1, 2, 3], 'O9IPUp'],
         ];
     }
 
