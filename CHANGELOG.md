@@ -4,7 +4,7 @@
 
 - Added PHP 8.6 support
 - Removed PHP 8.1 and 8.2 support
-- Fixed `ValueError` for salts containing a line feed. Ids generated with a salt starting with a line feed, or an alphabet containing one, will change.
+- Fixed salts and alphabets containing a line feed (ids for these may change)
 
 ## 5.0.2
 
