@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 5.0.3
+
+- Fixed `ValueError` for salts containing a line feed. Ids generated with a salt starting with a line feed, or an alphabet containing one, will change.
+
 ## 5.0.2
 
 - Updated PHPDoc types
