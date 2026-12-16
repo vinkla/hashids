@@ -302,6 +302,28 @@ class HashidsTest extends TestCase
         $this->assertEquals($number, $decoded[0]);
     }
 
+    public static function bigNumberBeforeSeparatorDataProvider()
+    {
+        return [
+            [['9223372036854775808', 1], 'QDjyxkeMVw7e5tn'], // above max 64-bit signed integer, followed by another number
+            [['18446744073709551615', 1, 2], 'Z3P7OM18Oe6q3UvHz'], // max 64-bit unsigned integer, followed by two more numbers
+        ];
+    }
+
+    #[DataProvider('bigNumberBeforeSeparatorDataProvider')]
+    public function testBigNumberFollowedByOtherNumbersEncode($numbers, $hash)
+    {
+        $hashids = new Hashids('this is my salt');
+        $this->assertSame($hash, $hashids->encode($numbers));
+    }
+
+    #[DataProvider('bigNumberBeforeSeparatorDataProvider')]
+    public function testBigNumberFollowedByOtherNumbersDecode($numbers, $hash)
+    {
+        $hashids = new Hashids('this is my salt');
+        $this->assertEquals($numbers, $hashids->decode($hash));
+    }
+
     public static function jsHashidsDataProvider()
     {
         return [

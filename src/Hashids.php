@@ -111,7 +111,7 @@ class Hashids implements HashidsInterface
             $ret .= $last = $this->hash($number, $alphabet);
 
             if ($i + 1 < $numbersSize) {
-                $number %= (mb_ord($last, 'UTF-8') + $i);
+                $number = $this->math->mod($number, mb_ord($last, 'UTF-8') + $i);
                 $sepsIndex = $this->math->intval($this->math->mod($number, mb_strlen($this->seps)));
                 $ret .= mb_substr($this->seps, $sepsIndex, 1);
             }
