@@ -3,6 +3,7 @@
 ## 6.0.0
 
 - Fixed encoding of numbers above PHP_INT_MAX followed by another number (ids for these may change)
+- Fixed encoding of arrays with non-sequential keys (ids for these may change)
 
 ## 5.1.0
 
