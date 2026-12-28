@@ -97,6 +97,7 @@ class Hashids implements HashidsInterface
             }
         }
 
+        $numbers = array_values($numbers);
         $alphabet = $this->alphabet;
         $numbersSize = count($numbers);
         $numbersHashInt = 0;
