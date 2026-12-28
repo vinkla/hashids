@@ -324,6 +324,25 @@ class HashidsTest extends TestCase
         $this->assertEquals($numbers, $hashids->decode($hash));
     }
 
+    public static function arrayKeysProvider()
+    {
+        return [
+            [[1 => 1, 2 => 2, 3 => 3]], // keys that do not start at zero
+            [[0 => 1, 2 => 2, 5 => 3]], // keys with gaps, e.g. after array_filter()
+            [[3 => 1, 7 => 2, 9 => 3]],
+            [[2 => 1, 1 => 2, 0 => 3]], // keys in reverse order
+        ];
+    }
+
+    #[DataProvider('arrayKeysProvider')]
+    public function testEncodeIgnoresArrayKeys($numbers)
+    {
+        $hashids = new Hashids('this is my salt');
+        $id = $hashids->encode($numbers);
+        $this->assertSame('laHquq', $id);
+        $this->assertSame([1, 2, 3], $hashids->decode($id));
+    }
+
     public static function jsHashidsDataProvider()
     {
         return [
